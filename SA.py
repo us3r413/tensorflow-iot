@@ -1,9 +1,10 @@
 from collections import deque
-
 import numpy as np
 import tensorflow as tf
 import joblib
-
+from transformer import TimeSeriesTransformer
+MODEL_PATH = 'models/transformer_model.keras'
+SCALER_PATH = 'scaler/transformer_scaler.pkl'
 ServerURL = 'https://class.iottalk.tw'
 
 MQTT_broker = 'iot.iottalk.tw'
@@ -23,8 +24,8 @@ exec_interval = 0.5
 TIME_STEP = 15
 FEATURES = 6
 
-model = tf.keras.models.load_model('clockwise_model.keras')
-scaler = joblib.load('clockwise_scaler.pkl')
+model = tf.keras.models.load_model(MODEL_PATH, compile=False)
+scaler = joblib.load(SCALER_PATH)
 
 sensor_buffer = deque(maxlen=TIME_STEP)
 
